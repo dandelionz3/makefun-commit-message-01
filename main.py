@@ -11,6 +11,8 @@ if not 1 <= len(ENTRY) <= 200:
     raise ValueError("Entry must contain between 1 and 200 characters")
 if not any(not character.isspace() for character in ENTRY):
     raise ValueError("Entry must contain at least one non-whitespace character")
+if "\n" in ENTRY or "\r" in ENTRY:
+    raise ValueError("Entry must be a single line (the competition takes one sentence)")
 
 output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 output_dir.mkdir(parents=True, exist_ok=True)
